@@ -1,15 +1,35 @@
 class Solution {
 public:
-    int maxProfit(vector<int>& prices) {
-        int n = prices.size();
-        int start = prices[0];
+    int solve(int ind, int buy, vector<int>& prices, vector<vector<int>>& dp){
+        if(ind == prices.size()) return 0;
+        if(dp[ind][buy] != -1) return dp[ind][buy];
         int profit = 0;
-        for(int i=1; i<n; i++){
-            if(start < prices[i]){
-                profit += prices[i] - start;
-            }
-            start = prices[i];
+        if(buy == 1){
+            profit = max(-prices[ind] + solve(ind+1, 0, prices, dp),
+                         solve(ind+1, 1, prices, dp));
         }
-        return profit;
+        else{
+            profit = max(prices[ind] + solve(ind+1, 1, prices, dp),
+                        solve(ind+1, 0, prices, dp));
+        }
+        return dp[ind][buy] = profit;
+    }
+    int maxProfit(vector<int>& prices) {
+        // Greedy approach
+        // int n = prices.size();
+        // int start = prices[0];
+        // int profit = 0;
+        // for(int i=1; i<n; i++){
+        //     if(start < prices[i]){
+        //         profit += prices[i] - start;
+        //     }
+        //     start = prices[i];
+        // }
+        // return profit;
+
+        // DP approach
+        int n = prices.size();
+        vector<vector<int>> dp(n, vector<int>(2, -1));
+        return solve(0, 1, prices, dp);
     }
 };
